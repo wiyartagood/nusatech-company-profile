@@ -52,59 +52,138 @@ document.addEventListener('DOMContentLoaded', () => {
     cloud: '☁️'
   };
 
-  // === 3. FETCH & RENDER LAYANAN ===
-  async function loadServices() {
+  // === 3. FETCH & RENDER LAYANAN (Dengan Fallback untuk GitHub Pages) ===
+  const fallbackServices = [
+    {
+      icon: 'globe',
+      title: 'Pengembangan Web & SaaS',
+      description: 'Membangun aplikasi web skalabel, cepat, dan aman menggunakan arsitektur modern berbasis JavaScript dan Cloud.'
+    },
+    {
+      icon: 'smartphone',
+      title: 'Aplikasi Mobile Lintas Platform',
+      description: 'Pengembangan aplikasi Android dan iOS dengan performa tinggi dan pengalaman pengguna yang intuitif.'
+    },
+    {
+      icon: 'cloud',
+      title: 'Infrastruktur Cloud & DevOps',
+      description: 'Migrasi cloud, otomatisasi CI/CD, dan pemantauan sistem 24/7 untuk menjamin uptime bisnis Anda.'
+    }
+  ];
+
+  function renderServices(list) {
     const container = document.getElementById('services-grid');
+    container.innerHTML = list.map(service => `
+      <article class="card">
+        <div class="service-icon" aria-hidden="true">${iconMap[service.icon] || '⚡'}</div>
+        <h3>${escapeHTML(service.title)}</h3>
+        <p>${escapeHTML(service.description)}</p>
+      </article>
+    `).join('');
+  }
+
+  async function loadServices() {
     try {
       const res = await fetch('/api/services');
+      const contentType = res.headers.get('content-type') || '';
+      if (!res.ok || !contentType.includes('application/json')) {
+        throw new Error('Backend tidak tersedia');
+      }
       const result = await res.json();
       if (!result.success) throw new Error('Gagal memuat layanan');
-
-      container.innerHTML = result.data.map(service => `
-        <article class="card">
-          <div class="service-icon" aria-hidden="true">${iconMap[service.icon] || '⚡'}</div>
-          <h3>${escapeHTML(service.title)}</h3>
-          <p>${escapeHTML(service.description)}</p>
-        </article>
-      `).join('');
-    } catch (err) {
-      container.innerHTML = '<p class="feedback-error">Gagal memuat daftar layanan. Silakan muat ulang halaman.</p>';
+      renderServices(result.data);
+    } catch {
+      // Otomatis menggunakan data lokal saat dibuka di GitHub Pages
+      renderServices(fallbackServices);
     }
   }
 
-  // === 4. FETCH, FILTER & MODAL PORTOFOLIO ===
+  // === 4. FETCH, FILTER & MODAL PORTOFOLIO (Dengan Fallback untuk GitHub Pages) ===
+  const fallbackProjects = [
+    {
+      id: 101,
+      title: 'FinPay Enterprise Dashboard',
+      category: 'Web App',
+      client: 'PT Finansial Nusantara',
+      year: '2025',
+      summary: 'Sistem manajemen transaksi keuangan real-time yang memproses 50.000+ transaksi per hari.',
+      techStack: ['Node.js', 'React', 'PostgreSQL', 'Redis'],
+      gradient: 'linear-gradient(135deg, #2563EB, #0EA5E9)'
+    },
+    {
+      id: 102,
+      title: 'MedikaCare Mobile',
+      category: 'Mobile',
+      client: 'RS Sehat Sentosa',
+      year: '2025',
+      summary: 'Aplikasi telemedisin dan antrean digital pasien terintegrasi dengan sistem rekam medis rumah sakit.',
+      techStack: ['React Native', 'Express.js', 'Socket.io'],
+      gradient: 'linear-gradient(135deg, #059669, #10B981)'
+    },
+    {
+      id: 103,
+      title: 'LogiTrack Cloud Migration',
+      category: 'Cloud',
+      client: 'Kargo Cepat Indonesia',
+      year: '2026',
+      summary: 'Modernisasi arsitektur monolitik menjadi microservices berbasis kontainer dengan efisiensi biaya 40%.',
+      techStack: ['Docker', 'Kubernetes', 'Node.js', 'AWS'],
+      gradient: 'linear-gradient(135deg, #7C3AED, #EC4899)'
+    },
+    {
+      id: 104,
+      title: 'EduLearn LMS Platform',
+      category: 'Web App',
+      client: 'Yayasan Cerdas Bangsa',
+      year: '2026',
+      summary: 'Platform pembelajaran daring interaktif dengan sistem kuis otomatis dan analitik perkembangan siswa.',
+      techStack: ['JavaScript', 'Node.js', 'MongoDB'],
+      gradient: 'linear-gradient(135deg, #EA580C, #F59E0B)'
+    }
+  ];
+
   let currentProjects = [];
 
   async function loadProjects(category = 'Semua') {
     const container = document.getElementById('portfolio-grid');
+    let projects = [];
+
     try {
       const query = category !== 'Semua' ? `?category=${encodeURIComponent(category)}` : '';
       const res = await fetch(`/api/projects${query}`);
+      const contentType = res.headers.get('content-type') || '';
+      if (!res.ok || !contentType.includes('application/json')) {
+        throw new Error('Backend tidak tersedia');
+      }
       const result = await res.json();
       if (!result.success) throw new Error('Gagal memuat portofolio');
-
-      currentProjects = result.data;
-      if (currentProjects.length === 0) {
-        container.innerHTML = '<p>Belum ada proyek pada kategori ini.</p>';
-        return;
-      }
-
-      container.innerHTML = currentProjects.map(project => `
-        <article class="card project-card" data-id="${project.id}" tabindex="0" role="button" aria-label="Lihat detail ${escapeHTML(project.title)}">
-          <div class="project-banner" style="background: ${escapeHTML(project.gradient)}">
-            <span class="project-cat-tag">${escapeHTML(project.category)}</span>
-          </div>
-          <div class="project-body">
-            <span class="project-client">${escapeHTML(project.client)} • ${escapeHTML(project.year)}</span>
-            <h3>${escapeHTML(project.title)}</h3>
-            <p>${escapeHTML(project.summary)}</p>
-            <span class="project-link">Lihat Detail &rarr;</span>
-          </div>
-        </article>
-      `).join('');
-    } catch (err) {
-      container.innerHTML = '<p class="feedback-error">Gagal memuat data portofolio.</p>';
+      projects = result.data;
+    } catch {
+      // Otomatis memfilter data lokal saat dibuka di GitHub Pages
+      projects = category && category !== 'Semua'
+        ? fallbackProjects.filter(p => p.category.toLowerCase() === category.toLowerCase())
+        : fallbackProjects;
     }
+
+    currentProjects = projects;
+    if (currentProjects.length === 0) {
+      container.innerHTML = '<p>Belum ada proyek pada kategori ini.</p>';
+      return;
+    }
+
+    container.innerHTML = currentProjects.map(project => `
+      <article class="card project-card" data-id="${project.id}" tabindex="0" role="button" aria-label="Lihat detail ${escapeHTML(project.title)}">
+        <div class="project-banner" style="background: ${escapeHTML(project.gradient)}">
+          <span class="project-cat-tag">${escapeHTML(project.category)}</span>
+        </div>
+        <div class="project-body">
+          <span class="project-client">${escapeHTML(project.client)} • ${escapeHTML(project.year)}</span>
+          <h3>${escapeHTML(project.title)}</h3>
+          <p>${escapeHTML(project.summary)}</p>
+          <span class="project-link">Lihat Detail &rarr;</span>
+        </div>
+      </article>
+    `).join('');
   }
 
   // Event Filter Kategori
@@ -179,6 +258,23 @@ document.addEventListener('DOMContentLoaded', () => {
       message: contactForm.message.value.trim()
     };
 
+    // Validasi sederhana di sisi Frontend
+    if (payload.name.length < 2) {
+      feedbackEl.textContent = 'Nama minimal 2 karakter.';
+      feedbackEl.classList.add('feedback-error');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+      feedbackEl.textContent = 'Format email tidak valid.';
+      feedbackEl.classList.add('feedback-error');
+      return;
+    }
+    if (payload.message.length < 10) {
+      feedbackEl.textContent = 'Pesan minimal 10 karakter.';
+      feedbackEl.classList.add('feedback-error');
+      return;
+    }
+
     submitBtn.disabled = true;
     submitBtn.textContent = 'Mengirim...';
 
@@ -188,8 +284,18 @@ document.addEventListener('DOMContentLoaded', () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-      const result = await res.json();
 
+      const contentType = res.headers.get('content-type') || '';
+
+      // Jika berjalan di hosting statis (GitHub Pages) yang tidak punya backend Node.js
+      if (!contentType.includes('application/json')) {
+        feedbackEl.textContent = `Mode Demo Statis: Terima kasih ${payload.name}, pesan Anda valid! (Untuk penyimpanan ke database, jalankan via server Node.js).`;
+        feedbackEl.classList.add('feedback-success');
+        contactForm.reset();
+        return;
+      }
+
+      const result = await res.json();
       if (!res.ok) {
         throw new Error(result.error || 'Terjadi kesalahan saat mengirim pesan.');
       }
@@ -198,7 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
       feedbackEl.classList.add('feedback-success');
       contactForm.reset();
     } catch (err) {
-      feedbackEl.textContent = err.message;
+      feedbackEl.textContent = err.message || 'Gagal menghubungi server.';
       feedbackEl.classList.add('feedback-error');
     } finally {
       submitBtn.disabled = false;
