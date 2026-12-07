@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NusaTech Solutions - Mitra transformasi digital, pengembangan aplikasi web, mobile, dan infrastruktur cloud terpercaya di Indonesia." />
+  <title>NusaTech Solutions | Mitra Transformasi Digital Anda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="NusaTech Beranda">
+        <span class="brand-mark">N</span>
+        <span class="brand-name">NusaTech</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navigasi Utama">
+        <a href="#home">Beranda</a>
+        <a href="#about">Tentang</a>
+        <a href="#services">Layanan</a>
+        <a href="#portfolio">Portofolio</a>
+        <a href="#contact">Kontak</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" aria-label="Ganti Tema Gelap/Terang" title="Ganti Tema">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm hide-mobile">Konsultasi Gratis</a>
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Buka Menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="badge">Digital Engineering Partner</span>
+          <h1>Wujudkan Solusi Digital yang <span class="text-gradient">Skalabel & Berdampak</span></h1>
+          <p class="hero-subtitle">
+            Kami membantu perusahaan berinovasi melalui pengembangan aplikasi web, mobile, dan arsitektur cloud yang andal, cepat, dan aman.
+          </p>
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">Mulai Proyek Anda</a>
+            <a href="#portfolio" class="btn btn-outline">Lihat Portofolio</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="code-card">
+            <div class="code-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="code-title">nusatech-architecture.js</span>
+            </div>
+            <pre class="code-body"><code>const business = await NusaTech.transform({
+  architecture: "Cloud-Native",
+  performance: "99.99% Uptime",
+  security: "Enterprise-Grade",
+  delivery: "Agile & On-Time"
+});
+
+console.log(business.status); // "Ready to Scale 🚀"</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats & About Section -->
+    <section id="about" class="section bg-alt">
+      <div class="container">
+        <div class="stats-grid reveal">
+          <div class="stat-card">
+            <h3>120+</h3>
+            <p>Proyek Terselesaikan</p>
+          </div>
+          <div class="stat-card">
+            <h3>98%</h3>
+            <p>Tingkat Kepuasan Klien</p>
+          </div>
+          <div class="stat-card">
+            <h3>8+ Tahun</h3>
+            <p>Pengalaman Industri</p>
+          </div>
+          <div class="stat-card">
+            <h3>24/7</h3>
+            <p>Dukungan Teknis</p>
+          </div>
+        </div>
+
+        <div class="about-box reveal">
+          <div>
+            <h2>Mengapa Memilih NusaTech Solutions?</h2>
+            <p>
+              Didirikan pada tahun 2018, NusaTech Solutions menggabungkan keahlian rekayasa perangkat lunak modern dengan pemahaman mendalam terhadap kebutuhan bisnis lokal maupun global. Setiap baris kode dirancang untuk efisiensi jangka panjang.
+            </p>
+          </div>
+          <ul class="check-list">
+            <li>✓ Tim Engineer tersertifikasi & berpengalaman</li>
+            <li>✓ Transparansi progres melalui sistem Agile Sprint</li>
+            <li>✓ Standar keamanan OWASP & Automated Testing</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section (Rendered via API) -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="badge">Layanan Kami</span>
+          <h2>Solusi Teknologi End-to-End</h2>
+          <p>Dirancang khusus untuk mempercepat pertumbuhan bisnis Anda di era digital.</p>
+        </div>
+
+        <div id="services-grid" class="cards-grid">
+          <p class="loading-text">Memuat layanan...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section (Rendered via API + Filter) -->
+    <section id="portfolio" class="section bg-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="badge">Karya Pilihan</span>
+          <h2>Portofolio Proyek Terbaru</h2>
+          <p>Klik pada kartu proyek untuk melihat rincian teknologi dan hasil implementasi.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="group" aria-label="Filter Kategori Portofolio">
+          <button class="filter-btn active" data-category="Semua">Semua</button>
+          <button class="filter-btn" data-category="Web App">Web App</button>
+          <button class="filter-btn" data-category="Mobile">Mobile</button>
+          <button class="filter-btn" data-category="Cloud">Cloud</button>
+        </div>
+
+        <div id="portfolio-grid" class="cards-grid">
+          <p class="loading-text">Memuat portofolio...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <span class="badge">Hubungi Kami</span>
+          <h2>Siap Mendiskusikan Ide Anda?</h2>
+          <p>Ceritakan tantangan bisnis Anda. Tim konsultan kami akan merespons dalam maksimal 1x24 jam kerja.</p>
+
+          <div class="info-list">
+            <div class="info-item">
+              <strong>Alamat Kantor</strong>
+              <span>Jl. Jenderal Sudirman Kav. 52-53, Jakarta Selatan</span>
+            </div>
+            <div class="info-item">
+              <strong>Email Resmi</strong>
+              <span>hello@nusatech.example.id</span>
+            </div>
+            <div class="info-item">
+              <strong>Jam Operasional</strong>
+              <span>Senin - Jumat, 09:00 - 18:00 WIB</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="contact-form" class="contact-form reveal" novalidate>
+          <div class="form-group">
+            <label for="name">Nama Lengkap</label>
+            <input type="text" id="name" name="name" placeholder="Contoh: Budi Santoso" required minlength="2" />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Perusahaan / Pribadi</label>
+            <input type="email" id="email" name="email" placeholder="budi@perusahaan.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Detail Kebutuhan Proyek</label>
+            <textarea id="message" name="message" rows="4" placeholder="Jelaskan secara singkat aplikasi atau sistem yang ingin Anda bangun..." required minlength="10"></textarea>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn btn-primary btn-full">Kirim Pesan</button>
+          <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <span class="brand-name">NusaTech Solutions</span>
+        <p class="footer-tagline">Membangun masa depan digital Indonesia dengan rekayasa perangkat lunak terbaik.</p>
+      </div>
+      <p class="copyright">&copy; <span id="year"></span> PT NusaTech Solusi Digital. Seluruh hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Detail Portofolio -->
+  <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <button id="modal-close" class="modal-close" aria-label="Tutup Modal">&times;</button>
+      <span id="modal-category" class="badge"></span>
+      <h3 id="modal-title"></h3>
+      <p id="modal-meta" class="modal-meta"></p>
+      <p id="modal-summary" class="modal-summary"></p>
+      <div class="modal-tech-wrap">
+        <strong>Teknologi yang Digunakan:</strong>
+        <div id="modal-tech" class="tech-tags"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js" defer></script>
+</body>
+</html>

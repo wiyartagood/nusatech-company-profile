@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1796639268178,
+    "name": "Andi Wijaya",
+    "email": "andi@example.com",
+    "message": "Kami membutuhkan pembuatan sistem dashboard perusahaan.",
+    "createdAt": "2026-12-07T10:27:48.178Z"
+  },
+  {
+    "id": 1796639673637,
+    "name": "Bari",
+    "email": "bari.infosystem@gmail.com",
+    "message": "Detail kebutuhan proyek",
+    "createdAt": "2026-12-07T10:34:33.637Z"
+  }
+]
